@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>숲속온기 펜션 - 대구 근교 프라이빗 독채</title>
+  <style>
+    :root {
+      --primary: #5d4037;      /* 따뜻한 브라운 */
+      --accent: #a1887f;       /* 연한 브라운 */
+      --light: #f5f0e9;        /* 베이지 배경 */
+      --dark: #3e2723;
+      --text: #444;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: white;
+      padding: 1.2rem 6%;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 0.8rem;
+    }
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+                  url('https://images.unsplash.com/photo-1613977257363-707ba934822f?w=1600&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5%;
+    }
+    .hero-content h1 {
+      font-size: 4.2rem;
+      margin-bottom: 1.2rem;
+      text-shadow: 3px 3px 12px rgba(0,0,0,0.7);
+    }
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: var(--dark);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    section {
+      padding: 6rem 6% 5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h2 {
+      text-align: center;
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 3rem;
+    }
+    .room-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+    .room-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    .room-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+    .room-info {
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+    .room-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    .price {
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin: 0.8rem 0;
+    }
+    .features {
+      font-size: 1rem;
+      color: #666;
+      margin-top: 1rem;
+    }
+
+    .facilities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      text-align: center;
+    }
+    .facility-item {
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+    .facility-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.2rem;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .hero { height: 80vh; min-height: 600px; }
+      .hero-content h1 { font-size: 3rem; }
+      nav ul { flex-direction: column; gap: 1.2rem; }
+      section { padding: 4rem 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">숲속온기 펜션</a>
+    <nav>
+      <ul>
+        <li><a href="#">객실안내</a></li>
+        <li><a href="#">시설</a></li>
+        <li><a href="#">예약하기</a></li>
+        <li><a href="#">오시는길</a></li>
+        <li><a href="#">후기</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>하루 한 팀, 오롯이 나만의 숲</h1>
+      <p>대구 근교 프라이빗 독채 펜션<br>노천탕 · 불멍 테라스 · 반려동물 동반 가능</p>
+      <a href="#" class="btn">지금 예약하기 →</a>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <h2>객실 소개</h2>
+    <div class="rooms">
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1613977257592-8a0a8e8d0e8f?w=800&q=80" alt="노천탕 독채">
+        <div class="room-info">
+          <h3>노천탕 스위트 (4인)</h3>
+          <p class="price">380,000원 ~</p>
+          <p class="features">프라이빗 노천탕 · 킹사이즈 침대 · 불멍 테라스 · BBQ 가능</p>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="패밀리 독채">
+        <div class="room-info">
+          <h3>패밀리 독채 (6~8인)</h3>
+          <p class="price">480,000원 ~</p>
+          <p class="features">복층 구조 · 전용 수영장 · 넓은 마당 · 반려동물 OK</p>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="커플 스파">
+        <div class="room-info">
+          <h3>커플 스파 룸 (2인)</h3>
+          <p class="price">290,000원 ~</p>
+          <p class="features">프라이빗 스파 욕조 · 별보기 데크 · 조식 포함</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="facilities" style="background:#fff; padding:7rem 6%;">
+    <h2>펜션 시설</h2>
+    <div class="facilities">
+      <div class="facility-item">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="노천탕">
+        <h3>프라이빗 노천탕</h3>
+        <p>하루 종일 나만의 온천 타임</p>
+      </div>
+      <div class="facility-item">
+        <img src="https://images.unsplash.com/photo-1578683015146-bda5f2456a8b?w=800&q=80" alt="불멍">
+        <h3>불멍 테라스 & BBQ</h3>
+        <p>겨울 밤 최고의 로망</p>
+      </div>
+      <div class="facility-item">
+        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80" alt="수영장">
+        <h3>전용 미니 풀</h3>
+        <p>여름 시즌 프라이빗 수영</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>숲속온기 펜션 | 대구 근교 프라이빗 독채<br>
+    예약문의 : 010-1234-5678 | 카카오톡 @숲속온기<br>
+    © 2026 숲속온기 펜션. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
